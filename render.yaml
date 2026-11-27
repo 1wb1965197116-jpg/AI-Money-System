@@ -1,6 +1,12 @@
 services:
   - type: web
-    name: ai-autonomous-system
-    env: python
-    buildCommand: "pip install -r requirements.txt"
-    startCommand: "python backend/core/self_loop.py"
+    name: ai-money-system
+    runtime: node
+    plan: free
+    buildCommand: cd frontend && npm install
+    startCommand: cd frontend && npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22
